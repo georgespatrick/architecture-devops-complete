@@ -1,0 +1,11 @@
+name: CI Validation Portfolio
+   on:
+     push:
+       branches: [ "main" ]
+   jobs:
+     build-test:
+       runs-on: ubuntu-latest
+       steps:
+         - uses: actions/checkout@v4
+         - name: Test build Docker
+           run: docker build -t portfolio-test:latest .
